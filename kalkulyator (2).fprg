@@ -1,0 +1,115 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Kalkulyator Torigan Tori Ifoda"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-14 05:53:00 PM"/>
+        <attribute name="created" value="2026-12-14 05:53:00 PM"/>
+        <attribute name="edited" value="2026-12-14 05:53:00 PM"/>
+        <attribute name="version" value="4.2"/>
+        <attribute name="software" value="flowgorithm"/>
+        <attribute name="usedplugins" value=""/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="ifoda" type="String" array="False" size=""/>
+            <declare name="s1str" type="String" array="False" size=""/>
+            <declare name="s2str" type="String" array="False" size=""/>
+            <declare name="amal" type="String" array="False" size=""/>
+            <declare name="belgi" type="String" array="False" size=""/>
+            <declare name="son1" type="Real" array="False" size=""/>
+            <declare name="son2" type="Real" array="False" size=""/>
+            <declare name="natija" type="Real" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="topildi" type="Boolean" array="False" size=""/>
+            <output expression="&quot;Misolni yozing (masalan: 100+00) yoki 'tamom':&quot;" newline="True"/>
+            <do expression="ifoda != &quot;tamom&quot;">
+                <input variable="ifoda"/>
+                <if expression="ifoda != &quot;tamom&quot;">
+                    <then>
+                        <assign variable="s1str" expression="&quot;&quot;"/>
+                        <assign variable="s2str" expression="&quot;&quot;"/>
+                        <assign variable="amal" expression="&quot;&quot;"/>
+                        <assign variable="topildi" expression="False"/>
+                        <for variable="i" start="0" end="Len(ifoda) - 1" direction="inc" step="1">
+                            <assign variable="belgi" expression="Char(ifoda, i)"/>
+                            <if expression="belgi != &quot; &quot;">
+                                <then>
+                                    <if expression="!topildi &amp;&amp; (belgi == &quot;+&quot; || belgi == &quot;-&quot; || belgi == &quot;*&quot; || belgi == &quot;/&quot;)">
+                                        <then>
+                                            <assign variable="amal" expression="belgi"/>
+                                            <assign variable="topildi" expression="True"/>
+                                        </then>
+                                        <else>
+                                            <if expression="!topildi">
+                                                <then>
+                                                    <assign variable="s1str" expression="s1str &amp; belgi"/>
+                                                </then>
+                                                <else>
+                                                    <assign variable="s2str" expression="s2str &amp; belgi"/>
+                                                </else>
+                                            </if>
+                                        </else>
+                                    </if>
+                                </then>
+                                <else/>
+                            </if>
+                        </for>
+                        <if expression="topildi &amp;&amp; s1str != &quot;&quot; &amp;&amp; s2str != &quot;&quot;">
+                            <then>
+                                <assign variable="son1" expression="ToReal(s1str)"/>
+                                <assign variable="son2" expression="ToReal(s2str)"/>
+                                <if expression="amal == &quot;+&quot;">
+                                    <then>
+                                        <assign variable="natija" expression="son1 + son2"/>
+                                        <output expression="&quot;Natija: &quot; &amp; natija" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <if expression="amal == &quot;-&quot;">
+                                            <then>
+                                                <assign variable="natija" expression="son1 - son2"/>
+                                                <output expression="&quot;Natija: &quot; &amp; natija" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <if expression="amal == &quot;*&quot;">
+                                                    <then>
+                                                        <assign variable="natija" expression="son1 * son2"/>
+                                                        <output expression="&quot;Natija: &quot; &amp; natija" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="amal == &quot;/&quot;">
+                                                            <then>
+                                                                <if expression="son2 == 0">
+                                                                    <then>
+                                                                        <output expression="&quot;Xatolik! 0 ga bo'lish mumkin emas.&quot;" newline="True"/>
+                                                                    </then>
+                                                                    <else>
+                                                                        <assign variable="natija" expression="son1 / son2"/>
+                                                                        <output expression="&quot;Natija: &quot; &amp; natija" newline="True"/>
+                                                                    </else>
+                                                                </if>
+                                                            </then>
+                                                            <else/>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </then>
+                            <else>
+                                <output expression="&quot;Noto'g'ri misol! Masalan: 100+00&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else>
+                        <output expression="&quot;Dastur tugatildi.&quot;" newline="True"/>
+                    </else>
+                </if>
+            </do>
+        </body>
+    </function>
+</flowgorithm>
